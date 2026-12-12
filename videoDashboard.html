@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Listening Audio Dashboard — FluentPath</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+  </style>
+</head>
+
+<body class="bg-slate-50 text-slate-800 antialiased selection:bg-blue-600 selection:text-white">
+
+  <!-- NAVBAR -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex justify-between items-center h-16">
+        <a href="../index.html" class="flex items-center gap-2.5">
+          <div
+            class="w-9 h-9 rounded-xl bg-indigo-600 flex items-center justify-center text-white font-extrabold text-lg shadow-sm">
+            F
+          </div>
+          <span class="font-bold text-xl tracking-tight text-slate-900">
+            Fluent<span class="text-indigo-600">Path</span>
+          </span>
+        </a>
+
+        <nav class="hidden md:flex items-center gap-8 text-sm font-semibold text-slate-600">
+          <a href="aboutus.html" class="hover:text-indigo-600 transition-colors">About Us</a>
+          <a href="modules/indexmodul.html" class="hover:text-indigo-600 transition-colors">Modules</a>
+          <a href="quizzes/indexquiz.html" class="hover:text-indigo-600 transition-colors">Quizzes</a>
+          <a href="videoDashboard.html" class="text-blue-600 font-bold">Listening</a>
+        </nav>
+
+        <div class="flex items-center gap-3">
+          <a href="../index.html" class="text-sm font-semibold text-slate-600 hover:text-indigo-600">
+            &larr; Home
+          </a>
+          <button id="menu-btn" type="button" aria-label="Toggle Menu"
+            class="md:hidden p-2 rounded-lg text-slate-600 hover:bg-slate-100">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile Menu -->
+    <div id="mobile-menu" class="hidden md:hidden bg-white border-b border-slate-200 px-4 pt-2 pb-4 space-y-1">
+      <a href="aboutus.html"
+        class="block px-3 py-2.5 rounded-lg text-base font-medium text-slate-700 hover:bg-slate-50">About Us</a>
+      <a href="modules/indexmodul.html"
+        class="block px-3 py-2.5 rounded-lg text-base font-medium text-slate-700 hover:bg-slate-50">Modules</a>
+      <a href="quizzes/indexquiz.html"
+        class="block px-3 py-2.5 rounded-lg text-base font-medium text-slate-700 hover:bg-slate-50">Quizzes</a>
+      <a href="videoDashboard.html"
+        class="block px-3 py-2.5 rounded-lg text-base font-bold text-blue-600 bg-blue-50">Listening</a>
+    </div>
+  </header>
+
+  <!-- MAIN CONTENT -->
+  <main class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14">
+    <div class="mb-10">
+      <span class="text-xs font-bold uppercase tracking-wider text-blue-600">Listening Practice Dashboard</span>
+      <h1 class="text-3xl sm:text-4xl font-extrabold text-slate-900 mt-1">Latihan Listening Berbasis Audio</h1>
+      <p class="mt-2 text-slate-600 text-sm sm:text-base max-w-2xl">
+        Pilih topik audio di bawah ini lalu klik <strong>Coba Listening</strong> untuk mendengarkan langsung di halaman
+        tanpa keluar dari website.
+      </p>
+    </div>
+
+    <!-- CONTAINER LIST CARD -->
+    <div id="audioList" class="space-y-6"></div>
+  </main>
+
+  <!-- MODAL AUDIO PLAYER -->
+  <div id="audioModal"
+    class="hidden fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-2xl w-full overflow-hidden shadow-2xl border border-slate-200">
+      <div class="px-5 sm:px-6 py-4 border-b border-slate-200 flex items-center justify-between gap-4">
+        <div class="min-w-0">
+          <span id="modalBadge" class="text-[11px] font-bold uppercase tracking-wider text-blue-600">Listening
+            Session</span>
+          <h2 id="modalTitle" class="font-bold text-slate-900 text-base sm:text-lg truncate">Judul Audio</h2>
+        </div>
+        <button onclick="closePlayer()" type="button" aria-label="Tutup Player"
+          class="w-9 h-9 rounded-lg text-slate-500 hover:bg-slate-100 hover:text-slate-900 font-bold text-xl flex items-center justify-center shrink-0">
+          &times;
+        </button>
+      </div>
+
+      <div class="p-5 sm:p-6 space-y-5">
+        <div class="flex flex-col sm:flex-row items-center gap-4 bg-slate-50 p-4 rounded-xl border border-slate-200">
+          <img id="modalThumb" src="" alt=""
+            class="w-full sm:w-28 aspect-video sm:aspect-square object-cover rounded-lg shrink-0" />
+          <div class="w-full space-y-2.5">
+            <audio id="audioElement" controls class="w-full">
+              Browser kamu tidak mendukung elemen audio.
+            </audio>
+            <p id="audioStatus" class="text-xs text-slate-500">
+              Taruh file MP3 di folder <code class="font-mono text-slate-700">media/</code> atau klik tombol TTS di
+              bawah kalau belum punya file audio.
+            </p>
+          </div>
+        </div>
+
+        <!-- Tombol Opsional: Bacakan Teks Latihan via Web Speech API -->
+        <div class="flex flex-wrap items-center justify-between gap-3 pt-1">
+          <button id="ttsBtn" onclick="toggleTTS()" type="button"
+            class="px-4 py-2 rounded-xl bg-indigo-50 text-indigo-700 hover:bg-indigo-100 font-semibold text-xs sm:text-sm transition cursor-pointer">
+            Putar Suara Teks Latihan (TTS)
+          </button>
+
+          <button onclick="toggleTranscript()" type="button"
+            class="text-xs sm:text-sm font-semibold text-slate-600 hover:text-slate-900 cursor-pointer">
+            Tampilkan / Sembunyikan Teks
+          </button>
+        </div>
+
+        <div id="transcriptBox"
+          class="hidden p-4 rounded-xl bg-amber-50/70 border border-amber-200 text-sm text-slate-700 leading-relaxed">
+          <p class="text-xs font-bold uppercase tracking-wider text-amber-800 mb-1">Script / Transcript</p>
+          <p id="transcriptText"></p>
+        </div>
+      </div>
+
+      <div
+        class="px-5 sm:px-6 py-3.5 bg-slate-50 border-t border-slate-200 flex items-center justify-between gap-2 text-xs text-slate-600">
+        <p id="modalNote">Tips: Dengarkan dulu sebelum membuka teks.</p>
+        <button onclick="closePlayer()" type="button"
+          class="px-4 py-1.5 rounded-lg bg-slate-200 hover:bg-slate-300 text-slate-800 font-semibold transition cursor-pointer">
+          Tutup
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const menuBtn = document.getElementById('menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    menuBtn.addEventListener('click', () => mobileMenu.classList.toggle('hidden'));
+
+    // Ganti audioSrc ke file lokal di folder media/, misal: '../media/coffee-shop.mp3'
+    const listeningAudios = [
+      {
+        id: 'aud-1',
+        badge: 'Beginner',
+        duration: '0:39',
+        title: 'My Family',
+        description: 'Latih kepekaan telingamu memahami percakapan singkat tentang deskripsi keluarga.',
+        thumbnail: '../media/audio1.png',
+        audioSrc: '../media/audio1.mp3',
+        transcript: 'the boy introduces his family members and describes their characteristics.',
+        note: 'Fokus dengarkan bagaimana penutur mengenalkan keluarganya.'
+      },
+      {
+        id: 'aud-2',
+        badge: 'Beginner',
+        duration: '0:50',
+        title: 'Easy daily expressions',
+        description: 'Simak Cara penutur dalam menyampaikan ucapan sehari-hari secara ringkas dan jelas.',
+        thumbnail: '../media/audio2.png',
+        audioSrc: '../media/audio2.mp3',
+        transcript: 'the girl tries to tell you about daily expressions in english.',
+        note: 'Catat kosakata dan ekspresi sehari-hari dalam percakapan'
+      },
+      {
+        id: 'aud-3',
+        badge: 'Intermediate',
+        duration: '03:38',
+        title: 'The bear and the bee',
+        description: 'Dengarkan cerita beruang dan lebah serta meningkatkan daya tangkap audio bahasa Inggris tanpa bergantung penuh pada terjemahan kata per kata.',
+        thumbnail: '../media/bear.png',
+        audioSrc: '../media/audio3.mp3',
+        transcript: 'Tip one: focus on the main idea first instead of stopping at every unfamiliar word. Tip two: listen actively for stress and tone, because speakers emphasize the most important words in a sentence.',
+        note: 'Coba dengarkan sekali tanpa teks, lalu ulangi sambil menangkap poin utama dari cerita tersebut.'
+      }
+    ];
+
+    let currentItem = null;
+    const listContainer = document.getElementById('audioList');
+
+    listContainer.innerHTML = listeningAudios.map((item) => `
+      <article class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 shadow-sm hover:shadow-md transition flex flex-col md:flex-row items-stretch md:items-center gap-5 lg:gap-7">
+        
+        <!-- KIRI: Gambar Ilustrasi -->
+        <div class="relative w-full md:w-64 lg:w-72 aspect-video rounded-xl overflow-hidden bg-slate-900 shrink-0 group">
+          <img
+            src="${item.thumbnail}"
+            alt="${item.title}"
+            class="w-full h-full object-cover group-hover:scale-105 transition duration-300"
+          />
+          <span class="absolute bottom-2.5 right-2.5 px-2 py-0.5 rounded bg-slate-950/80 text-white text-xs font-semibold">
+            Audio • ${item.duration}
+          </span>
+        </div>
+
+        <!-- TENGAH: Deskripsi Terkait Listening -->
+        <div class="flex-1 min-w-0">
+          <span class="inline-block px-2.5 py-0.5 rounded-full text-xs font-bold bg-blue-50 text-blue-700 mb-2">
+            ${item.badge}
+          </span>
+          <h2 class="text-lg sm:text-xl font-bold text-slate-900 leading-snug">
+            ${item.title}
+          </h2>
+          <p class="mt-2 text-sm text-slate-600 leading-relaxed">
+            ${item.description}
+          </p>
+        </div>
+
+        <!-- KANAN / BAWAH: Button "Coba Listening" -->
+        <div class="pt-1 md:pt-0 flex items-center shrink-0">
+          <button
+            type="button"
+            onclick="openPlayer('${item.id}')"
+            class="w-full md:w-auto px-5 py-3 rounded-xl bg-blue-600 text-white font-semibold text-sm hover:bg-blue-700 transition shadow-sm flex items-center justify-center gap-2 cursor-pointer"
+          >
+            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
+              <path d="M9.383 3.076A1 1 0 0110 4v12a1 1 0 01-1.707.707L4.586 13H2a1 1 0 01-1-1V8a1 1 0 011-1h2.586l3.707-3.707a1 1 0 011.09-.217zM14.657 2.929a1 1 0 011.414 0A9.972 9.972 0 0119 10a9.972 9.972 0 01-2.929 7.071 1 1 0 01-1.414-1.414A7.971 7.971 0 0017 10c0-2.21-.894-4.208-2.343-5.657a1 1 0 010-1.414zm-2.829 2.828a1 1 0 011.415 0A5.983 5.983 0 0115 10a5.984 5.984 0 01-1.757 4.243 1 1 0 01-1.415-1.415A3.984 3.984 0 0013 10a3.983 3.983 0 00-1.172-2.828 1 1 0 010-1.415z"/>
+            </svg>
+            Coba Listening
+          </button>
+        </div>
+
+      </article>
+    `).join('');
+
+    function openPlayer(itemId) {
+      const item = listeningAudios.find((v) => v.id === itemId);
+      if (!item) return;
+
+      currentItem = item;
+      const modal = document.getElementById('audioModal');
+      const audioEl = document.getElementById('audioElement');
+      const statusEl = document.getElementById('audioStatus');
+
+      document.getElementById('modalBadge').textContent = item.badge;
+      document.getElementById('modalTitle').textContent = item.title;
+      document.getElementById('modalThumb').src = item.thumbnail;
+      document.getElementById('modalThumb').alt = item.title;
+      document.getElementById('modalNote').textContent = item.note;
+      document.getElementById('transcriptText').textContent = item.transcript;
+      document.getElementById('transcriptBox').classList.add('hidden');
+
+      if ('speechSynthesis' in window) {
+        window.speechSynthesis.cancel();
+      }
+
+      audioEl.src = item.audioSrc;
+      statusEl.textContent = `Sumber file: ${item.audioSrc} (jika file belum ada, gunakan tombol TTS).`;
+
+      audioEl.onerror = () => {
+        statusEl.textContent = `File "${item.audioSrc}" belum ditemukan di folder media/. Kamu tetap bisa dengar pakai tombol TTS di bawah.`;
+      };
+
+      modal.classList.remove('hidden');
+    }
+
+    function toggleTTS() {
+      if (!currentItem) return;
+      if (!('speechSynthesis' in window)) {
+        alert('Browser ini belum mendukung fitur Text-to-Speech.');
+        return;
+      }
+
+      if (window.speechSynthesis.speaking) {
+        window.speechSynthesis.cancel();
+        return;
+      }
+
+      const utterance = new SpeechSynthesisUtterance(currentItem.transcript);
+      utterance.lang = 'en-US';
+      utterance.rate = 0.95;
+      window.speechSynthesis.speak(utterance);
+    }
+
+    function toggleTranscript() {
+      document.getElementById('transcriptBox').classList.toggle('hidden');
+    }
+
+    function closePlayer() {
+      const modal = document.getElementById('audioModal');
+      const audioEl = document.getElementById('audioElement');
+
+      audioEl.pause();
+      audioEl.src = '';
+      if ('speechSynthesis' in window) {
+        window.speechSynthesis.cancel();
+      }
+      modal.classList.add('hidden');
+      currentItem = null;
+    }
+
+    document.getElementById('audioModal').addEventListener('click', (e) => {
+      if (e.target.id === 'audioModal') {
+        closePlayer();
+      }
+    });
+  </script>
+</body>
+
+</html>

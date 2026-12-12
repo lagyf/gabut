@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>About Us — FluentPath</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet">
+
+  <style>
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+  </style>
+</head>
+
+<body class="bg-slate-50 text-slate-800 antialiased">
+
+  <!-- NAVBAR -->
+  <header class="sticky top-0 z-50 bg-white/90 backdrop-blur-md border-b border-slate-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex justify-between items-center h-16">
+
+        <a href="../index.html" class="flex items-center gap-2.5">
+          <div class="w-9 h-9 rounded-xl bg-indigo-600 flex items-center justify-center text-white font-extrabold text-lg">
+            F
+          </div>
+          <span class="font-bold text-xl text-slate-900">
+            Fluent<span class="text-indigo-600">Path</span>
+          </span>
+        </a>
+
+        <nav class="hidden md:flex items-center gap-8 text-sm font-semibold text-slate-600">
+          <a href="aboutus.html" class="text-indigo-600 font-bold">About Us</a>
+          <a href="modules/indexmodul.html" class="hover:text-indigo-600 transition-colors">Modules</a>
+          <a href="quizzes/indexquiz.html" class="hover:text-indigo-600 transition-colors">Quizzes</a>
+          <a href="videoDashboard.html" class="hover:text-indigo-600 transition-colors">Listening</a>
+        </nav>
+
+        <div class="flex items-center gap-3">
+          <a href="../index.html" class="text-sm font-semibold text-slate-600 hover:text-indigo-600">
+            &larr; Home
+          </a>
+
+          <button id="menu-btn" aria-label="Toggle Menu"
+            class="md:hidden p-2 rounded-lg text-slate-600 hover:bg-slate-100">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                d="M4 6h16M4 12h16M4 18h16" />
+            </svg>
+          </button>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- MOBILE MENU -->
+    <div id="mobile-menu"
+      class="hidden md:hidden bg-white border-b border-slate-200 px-4 pt-2 pb-4 space-y-1">
+
+      <a href="aboutus.html"
+        class="block px-3 py-2 rounded-lg text-base font-bold text-indigo-600 bg-indigo-50">
+        About Us
+      </a>
+
+      <a href="modules/indexmodul.html"
+        class="block px-3 py-2 rounded-lg text-base font-medium text-slate-700 hover:bg-slate-50">
+        Modules
+      </a>
+
+      <a href="quizzes/indexquiz.html"
+        class="block px-3 py-2 rounded-lg text-base font-medium text-slate-700 hover:bg-slate-50">
+        Quizzes
+      </a>
+
+      <a href="videoDashboard.html"
+        class="block px-3 py-2 rounded-lg text-base font-medium text-slate-700 hover:bg-slate-50">
+        Listening
+      </a>
+    </div>
+  </header>
+
+
+  <!-- MAIN CONTENT -->
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10">
+
+    <!-- PAGE HEADER -->
+    <div class="mb-8">
+
+      <span class="text-xs font-bold uppercase tracking-wider text-indigo-600">
+        Developer & Creator Profile
+      </span>
+
+      <h1 class="text-3xl sm:text-4xl font-extrabold text-slate-900 mt-1">
+        About Us
+      </h1>
+
+      <p class="mt-2 text-slate-600 text-sm sm:text-base">
+        Mengenal lebih dekat pembuat di balik pengembangan sistem pembelajaran bahasa Inggris FluentPath.
+      </p>
+
+    </div>
+
+
+    <!-- PROFILE CARDS -->
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+
+
+      <!-- CARD 1 -->
+      <article
+        class="bg-white rounded-2xl border border-slate-200 shadow-sm hover:shadow-md transition overflow-hidden flex flex-col">
+
+        <!-- FOTO PROFIL -->
+        <div class="w-full h-56 shrink-0 bg-slate-100 relative">
+
+          <img src="../media/naila.jpeg"
+            alt="Foto Profil Naila"
+            class="w-full h-full object-cover object-center">
+
+        </div>
+
+
+        <!-- BIODATA -->
+        <div class="flex-1 min-w-0 p-5 flex flex-col">
+
+          <div>
+
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+              <span class="text-xs font-semibold text-slate-400">
+                Angkatan 2025
+              </span>
+            </div>
+
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900">
+              Naila Nur Mubarok
+            </h2>
+
+            <p class="text-sm font-medium text-indigo-600 mt-0.5">
+              Mahasiswa Prodi Pendidikan Bahasa Inggris
+            </p>
+
+            <!-- INFORMASI BIODATA -->
+            <dl class="mt-3 pt-3 border-t border-slate-100 grid grid-cols-1 sm:grid-cols-2 gap-x-4 gap-y-3 text-sm">
+
+              <div>
+                <dt class="text-xs font-bold uppercase tracking-wider text-slate-400">
+                  NIM / ID
+                </dt>
+                <dd class="font-semibold text-slate-800 mt-0.5">
+                  1252040095
+                </dd>
+              </div>
+
+              <div>
+                <dt class="text-xs font-bold uppercase tracking-wider text-slate-400">
+                  Program Studi
+                </dt>
+                <dd class="font-semibold text-slate-800 mt-0.5">
+                  S1 Pendidikan Bahasa Inggris
+                </dd>
+              </div>
+
+            </dl>
+          </div>
+
+
+          <!-- SOCIAL MEDIA -->
+          <div class="mt-4 pt-3 border-t border-slate-100 flex flex-wrap items-center gap-4">
+
+            <div class="flex items-center gap-5 text-sm font-semibold">
+              <!-- INSTAGRAM -->
+              <a href="https://www.instagram.com/nailaanrm?knvt=N3E0MWV1cDR2enoy&utm_source=qr"
+                aria-label="Instagram"
+                class="inline-flex items-center gap-2 text-pink-600 hover:text-fuchsia-700 transition-colors">
+
+                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+
+                  <defs>
+                    <linearGradient id="instagram-gradient" x1="3" y1="21" x2="21" y2="3"
+                      gradientUnits="userSpaceOnUse">
+
+                      <stop stop-color="#FEDA75" />
+                      <stop offset=".35" stop-color="#FA7E1E" />
+                      <stop offset=".65" stop-color="#D62976" />
+                      <stop offset="1" stop-color="#4F5BD5" />
+
+                    </linearGradient>
+                  </defs>
+
+                  <rect x="3" y="3" width="18" height="18" rx="5"
+                    stroke="url(#instagram-gradient)" stroke-width="2" />
+
+                  <circle cx="12" cy="12" r="4"
+                    stroke="url(#instagram-gradient)" stroke-width="2" />
+
+                  <circle cx="17.5" cy="6.8" r="1.1" fill="#D62976" />
+
+                </svg>
+
+                <span>nailaanrm</span>
+              </a>
+
+            </div>
+          </div>
+
+        </div>
+      </article>
+
+
+
+      <!-- CARD 2 -->
+      <article
+        class="bg-white rounded-2xl border border-slate-200 shadow-sm hover:shadow-md transition overflow-hidden flex flex-col">
+
+        <div class="w-full h-56 shrink-0 bg-slate-100 relative">
+
+          <img src="../media/desiana.jpeg"
+            alt="Foto Profil Desiana"
+            class="w-full h-full object-cover object-center">
+
+        </div>
+
+
+        <div class="flex-1 min-w-0 p-5 flex flex-col">
+
+          <div>
+
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+              <span class="text-xs font-semibold text-slate-400">
+                Angkatan 2025
+              </span>
+            </div>
+
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900">
+              Desiana Putri Lestari
+            </h2>
+
+            <p class="text-sm font-medium text-indigo-600 mt-0.5">
+              Mahasiswa Prodi Pendidikan Bahasa Inggris
+            </p>
+
+            <dl class="mt-3 pt-3 border-t border-slate-100 grid grid-cols-1 sm:grid-cols-2 gap-x-4 gap-y-3 text-sm">
+
+              <div>
+                <dt class="text-xs font-bold uppercase tracking-wider text-slate-400">
+                  NIM / ID
+                </dt>
+                <dd class="font-semibold text-slate-800 mt-0.5">
+                  1252040104
+                </dd>
+              </div>
+
+              <div>
+                <dt class="text-xs font-bold uppercase tracking-wider text-slate-400">
+                  Program Studi
+                </dt>
+                <dd class="font-semibold text-slate-800 mt-0.5">
+                  S1 Pendidikan Bahasa Inggris
+                </dd>
+              </div>
+
+            </dl>
+          </div>
+
+
+          <!-- SOCIAL MEDIA -->
+          <div class="mt-4 pt-3 border-t border-slate-100 flex flex-wrap items-center gap-4">
+
+            <div class="flex items-center gap-5 text-sm font-semibold">
+
+              <a href="https://www.instagram.com/desianapl?knvt=d2h1OXV3cG85ZWVl"
+                aria-label="Instagram"
+                class="inline-flex items-center gap-2 text-pink-600 hover:text-fuchsia-700 transition-colors">
+
+                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none">
+
+                  <defs>
+                    <linearGradient id="instagram-gradient-2" x1="3" y1="21" x2="21" y2="3"
+                      gradientUnits="userSpaceOnUse">
+                      <stop stop-color="#FEDA75" />
+                      <stop offset=".35" stop-color="#FA7E1E" />
+                      <stop offset=".65" stop-color="#D62976" />
+                      <stop offset="1" stop-color="#4F5BD5" />
+                    </linearGradient>
+                  </defs>
+
+                  <rect x="3" y="3" width="18" height="18" rx="5"
+                    stroke="url(#instagram-gradient-2)" stroke-width="2" />
+
+                  <circle cx="12" cy="12" r="4"
+                    stroke="url(#instagram-gradient-2)" stroke-width="2" />
+
+                  <circle cx="17.5" cy="6.8" r="1.1" fill="#D62976" />
+
+                </svg>
+
+                <span>desianapl</span>
+              </a>
+
+            </div>
+          </div>
+
+        </div>
+      </article>
+
+
+
+      <!-- CARD 3 -->
+      <article
+        class="bg-white rounded-2xl border border-slate-200 shadow-sm hover:shadow-md transition overflow-hidden flex flex-col">
+
+        <div class="w-full h-56 shrink-0 bg-slate-100 relative">
+
+          <img src="../media/maila.jpeg"
+            alt="Foto Profil Mayla"
+            class="w-full h-full object-cover object-center">
+
+        </div>
+
+
+        <div class="flex-1 min-w-0 p-5 flex flex-col">
+
+          <div>
+
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+              <span class="text-xs font-semibold text-slate-400">
+                Angkatan 2025
+              </span>
+            </div>
+
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900">
+              Mayla Azzahra Putri
+            </h2>
+
+            <p class="text-sm font-medium text-indigo-600 mt-0.5">
+              Mahasiswa Prodi Pendidikan Bahasa Inggris
+            </p>
+
+            <dl class="mt-3 pt-3 border-t border-slate-100 grid grid-cols-1 sm:grid-cols-2 gap-x-4 gap-y-3 text-sm">
+
+              <div>
+                <dt class="text-xs font-bold uppercase tracking-wider text-slate-400">
+                  NIM / ID
+                </dt>
+                <dd class="font-semibold text-slate-800 mt-0.5">
+                  1252040105
+                </dd>
+              </div>
+
+              <div>
+                <dt class="text-xs font-bold uppercase tracking-wider text-slate-400">
+                  Program Studi
+                </dt>
+                <dd class="font-semibold text-slate-800 mt-0.5">
+                  S1 Pendidikan Bahasa Inggris
+                </dd>
+              </div>
+
+            </dl>
+          </div>
+
+
+          <!-- SOCIAL MEDIA -->
+          <div class="mt-4 pt-3 border-t border-slate-100 flex flex-wrap items-center gap-4">
+
+            <div class="flex items-center gap-5 text-sm font-semibold">
+
+
+              <a href="https://www.instagram.com/ch4vmel?fqnt=MXJrajlvaThjdnEzbQ%3D%3D&utm_source=qr"
+                aria-label="Instagram"
+                class="inline-flex items-center gap-2 text-pink-600 hover:text-fuchsia-700 transition-colors">
+
+                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none">
+
+                  <defs>
+                    <linearGradient id="instagram-gradient-3" x1="3" y1="21" x2="21" y2="3"
+                      gradientUnits="userSpaceOnUse">
+                      <stop stop-color="#FEDA75" />
+                      <stop offset=".35" stop-color="#FA7E1E" />
+                      <stop offset=".65" stop-color="#D62976" />
+                      <stop offset="1" stop-color="#4F5BD5" />
+                    </linearGradient>
+                  </defs>
+
+                  <rect x="3" y="3" width="18" height="18" rx="5"
+                    stroke="url(#instagram-gradient-3)" stroke-width="2" />
+
+                  <circle cx="12" cy="12" r="4"
+                    stroke="url(#instagram-gradient-3)" stroke-width="2" />
+
+                  <circle cx="17.5" cy="6.8" r="1.1" fill="#D62976" />
+
+                </svg>
+
+                <span>ch4fmel</span>
+              </a>
+
+            </div>
+          </div>
+
+        </div>
+      </article>
+
+
+
+      <!-- CARD 4 -->
+      <article
+        class="bg-white rounded-2xl border border-slate-200 shadow-sm hover:shadow-md transition overflow-hidden flex flex-col">
+
+        <div class="w-full h-56 shrink-0 bg-slate-100 relative">
+
+          <img src="../media/refantat.jpeg"
+            alt="Foto Profil Reifan"
+            class="w-full h-full object-cover object-center">
+
+        </div>
+
+
+        <div class="flex-1 min-w-0 p-5 flex flex-col">
+
+          <div>
+
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+              <span class="text-xs font-semibold text-slate-400">
+                Angkatan 2025
+              </span>
+            </div>
+
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900">
+              M Reifan Juliansyah
+            </h2>
+
+            <p class="text-sm font-medium text-indigo-600 mt-0.5">
+              Mahasiswa Prodi Pendidikan Bahasa Inggris
+            </p>
+
+            <dl class="mt-3 pt-3 border-t border-slate-100 grid grid-cols-1 sm:grid-cols-2 gap-x-4 gap-y-3 text-sm">
+
+              <div>
+                <dt class="text-xs font-bold uppercase tracking-wider text-slate-400">
+                  NIM / ID
+                </dt>
+                <dd class="font-semibold text-slate-800 mt-0.5">
+                  1252040087
+                </dd>
+              </div>
+
+              <div>
+                <dt class="text-xs font-bold uppercase tracking-wider text-slate-400">
+                  Program Studi
+                </dt>
+                <dd class="font-semibold text-slate-800 mt-0.5">
+                  S1 Pendidikan Bahasa Inggris
+                </dd>
+              </div>
+
+            </dl>
+          </div>
+
+
+          <!-- SOCIAL MEDIA -->
+          <div class="mt-4 pt-3 border-t border-slate-100 flex flex-wrap items-center gap-4">
+
+            <div class="flex items-center gap-5 text-sm font-semibold">
+
+              <a href="https://www.instagram.com/mhmddreifan?hvrq=MWVob3JndGFxenIzeA%3D%3D&utm_source=qr"
+                aria-label="Instagram"
+                class="inline-flex items-center gap-2 text-pink-600 hover:text-fuchsia-700 transition-colors">
+
+                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none">
+
+                  <defs>
+                    <linearGradient id="instagram-gradient-4" x1="3" y1="21" x2="21" y2="3"
+                      gradientUnits="userSpaceOnUse">
+                      <stop stop-color="#FEDA75" />
+                      <stop offset=".35" stop-color="#FA7E1E" />
+                      <stop offset=".65" stop-color="#D62976" />
+                      <stop offset="1" stop-color="#4F5BD5" />
+                    </linearGradient>
+                  </defs>
+
+                  <rect x="3" y="3" width="18" height="18" rx="5"
+                    stroke="url(#instagram-gradient-4)" stroke-width="2" />
+
+                  <circle cx="12" cy="12" r="4"
+                    stroke="url(#instagram-gradient-4)" stroke-width="2" />
+
+                  <circle cx="17.5" cy="6.8" r="1.1" fill="#D62976" />
+
+                </svg>
+
+                <span>Mhmddreifan</span>
+              </a>
+
+            </div>
+          </div>
+
+        </div>
+      </article>
+
+    </div>
+  </main>
+
+
+  <!-- MOBILE MENU SCRIPT -->
+  <script>
+    const btn = document.getElementById('menu-btn');
+    const menu = document.getElementById('mobile-menu');
+
+    btn.addEventListener('click', () => {
+      menu.classList.toggle('hidden');
+    });
+  </script>
+
+</body>
+</html>
